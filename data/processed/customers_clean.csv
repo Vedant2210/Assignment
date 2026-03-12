@@ -1,0 +1,6 @@
+customer_id,name,email,region,signup_date,is_valid_email
+1,Alice,alice@mail.com,North,2023-01-01,True
+3,Charlie,charlie@mail.com,East,2023-04-01,True
+2,Bob,bob@mail.com,South,,True
+4,David,davidmail.com,West,,False
+5,Eva,eva@mail.com,,,True

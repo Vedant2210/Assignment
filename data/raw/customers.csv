@@ -1,0 +1,7 @@
+customer_id,name,email,region,signup_date
+1, Alice ,ALICE@MAIL.COM,North ,2023-01-01
+2,Bob,bob@mail.com,South,02/02/2023
+3,Charlie,,,2023-03-01
+3,Charlie,charlie@mail.com,East,2023-04-01
+4,David,davidmail.com,West,04-15-2023
+5,Eva ,eva@mail.com, ,bad_date

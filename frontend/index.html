@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Business Analytics Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<div class="max-w-7xl mx-auto p-6">
+
+<h1 class="text-3xl font-bold mb-6 text-gray-800">
+📊 Customer Analytics Dashboard
+</h1>
+
+
+<!-- CARDS -->
+<div class="grid md:grid-cols-4 gap-4 mb-8">
+
+<div class="bg-white p-4 rounded-xl shadow">
+<h2 class="text-gray-500 text-sm">Total Revenue</h2>
+<p id="totalRevenue" class="text-2xl font-bold text-blue-600">Loading...</p>
+</div>
+
+<div class="bg-white p-4 rounded-xl shadow">
+<h2 class="text-gray-500 text-sm">Orders</h2>
+<p id="totalOrders" class="text-2xl font-bold text-green-600">Loading...</p>
+</div>
+
+<div class="bg-white p-4 rounded-xl shadow">
+<h2 class="text-gray-500 text-sm">Customers</h2>
+<p id="totalCustomers" class="text-2xl font-bold text-purple-600">Loading...</p>
+</div>
+
+<div class="bg-white p-4 rounded-xl shadow">
+<h2 class="text-gray-500 text-sm">Regions</h2>
+<p id="totalRegions" class="text-2xl font-bold text-orange-600">Loading...</p>
+</div>
+
+</div>
+
+
+<!-- CHARTS -->
+<div class="grid md:grid-cols-2 gap-6 mb-8">
+
+<div class="bg-white p-6 rounded-xl shadow">
+<h2 class="font-semibold mb-3">Revenue Trend</h2>
+<canvas id="revenueChart"></canvas>
+</div>
+
+<div class="bg-white p-6 rounded-xl shadow">
+<h2 class="font-semibold mb-3">Revenue by Category</h2>
+<canvas id="categoryChart"></canvas>
+</div>
+
+</div>
+
+
+<!-- TOP CUSTOMERS TABLE -->
+<div class="bg-white p-6 rounded-xl shadow">
+
+<h2 class="text-xl font-semibold mb-4">Top Customers</h2>
+
+<table class="w-full text-left">
+
+<thead>
+<tr class="border-b">
+<th class="p-2">Name</th>
+<th class="p-2">Region</th>
+<th class="p-2">Total Spend</th>
+<th class="p-2">Churn</th>
+</tr>
+</thead>
+
+<tbody id="customerTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+const API = "http://localhost:8000/api"
+
+async function loadRevenue(){
+
+const res = await fetch(API + "/revenue")
+const data = await res.json()
+
+const labels = data.map(x => x.order_year_month)
+const values = data.map(x => x.amount)
+
+document.getElementById("totalRevenue").innerText =
+"$" + values.reduce((a,b)=>a+b,0)
+
+new Chart(
+document.getElementById("revenueChart"),
+{
+type: "line",
+data:{
+labels: labels,
+datasets:[{
+label:"Revenue",
+data:values,
+borderColor:"#2563eb",
+backgroundColor:"#93c5fd",
+fill:true
+}]
+}
+})
+
+}
+
+
+async function loadCategories(){
+
+const res = await fetch(API + "/categories")
+const data = await res.json()
+
+const labels = data.map(x=>x.category)
+const values = data.map(x=>x.total_revenue)
+
+new Chart(
+document.getElementById("categoryChart"),
+{
+type:"bar",
+data:{
+labels:labels,
+datasets:[{
+label:"Revenue",
+data:values,
+backgroundColor:"#6366f1"
+}]
+}
+})
+
+}
+
+
+async function loadCustomers(){
+
+const res = await fetch(API + "/top-customers")
+const data = await res.json()
+
+document.getElementById("totalCustomers").innerText = data.length
+
+const table = document.getElementById("customerTable")
+
+data.forEach(c => {
+
+const row = `
+<tr class="border-b hover:bg-gray-50">
+
+<td class="p-2">${c.name}</td>
+
+<td class="p-2">${c.region}</td>
+
+<td class="p-2 font-semibold">$${c.total_spend}</td>
+
+<td class="p-2">
+${c.churned
+? '<span class="text-red-600">Churned</span>'
+: '<span class="text-green-600">Active</span>'}
+</td>
+
+</tr>
+`
+
+table.innerHTML += row
+
+})
+
+}
+
+
+async function loadRegions(){
+
+const res = await fetch(API + "/regions")
+const data = await res.json()
+
+document.getElementById("totalRegions").innerText = data.length
+
+let orders = 0
+
+data.forEach(r => orders += r.num_orders)
+
+document.getElementById("totalOrders").innerText = orders
+
+}
+
+
+loadRevenue()
+loadCategories()
+loadCustomers()
+loadRegions()
+
+</script>
+
+</body>
+</html>

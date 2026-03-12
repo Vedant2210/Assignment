@@ -1,0 +1,5 @@
+region,num_customers,num_orders,total_revenue,avg_revenue_per_customer
+East,1,1,0.0,0.0
+North,1,1,1200.0,1200.0
+South,1,1,25.0,25.0
+West,1,1,1100.0,1100.0

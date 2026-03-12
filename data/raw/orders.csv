@@ -1,0 +1,7 @@
+order_id,customer_id,product,amount,order_date,status
+101,1.0,Laptop,1200.0,2024-01-10,completed
+102,2.0,Mouse,25.0,11/02/2024,done
+103,3.0,Keyboard,,03-15-2024,pending
+104,,Mouse,30.0,2024-04-01,canceled
+105,4.0,Laptop,1100.0,15/05/2024,completed
+106,5.0,Monitor,,06-20-2024,refunded
